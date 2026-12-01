@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wok – Chinese kitchen by the sea</title>
+<meta name="description" content="Premium Chinese restaurant and cocktail bar on the beach.">
+<meta name="theme-color" content="#8e0f22">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#hero"><i>鑊</i><span>The Wok<small>Chinese kitchen by the sea</small></span></a>
+  <nav><a href="#table">Your table</a><a href="#cocktails">Cocktails</a><a href="#menu">Menu</a><a href="#nights">Nights</a></nav>
+  <a class="btn btn-y" href="#book">Book a table</a>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-label="Signature dishes">
+  <div class="hero-copy">
+    <span class="pill" id="openPill"></span>
+    <p class="count" id="hCount"></p>
+    <h1 id="hName" aria-live="polite"></h1>
+    <p class="hdesc" id="hDesc"></p>
+    <div class="hrow"><strong id="hPrice"></strong><button class="btn btn-r" id="hView">View the dish</button></div>
+    <div class="arrows"><button class="round" id="hPrev" aria-label="Previous dish">←</button><button class="round" id="hNext" aria-label="Next dish">→</button><span>Drag the table to turn it</span></div>
+  </div>
+  <div class="table-wrap" id="tableWrap"><div class="lazy-susan" id="susan"></div></div>
+  <div class="viewer" id="viewer" hidden>
+    <button class="round close" id="vClose" aria-label="Close">✕</button>
+    <div class="v-stage" id="vStage"><img id="vImg" alt=""></div>
+    <div class="v-info"><h3 id="vName"></h3><p id="vDesc"></p><strong id="vPrice"></strong><button class="btn btn-y" id="vAdd">Add to my table</button></div>
+  </div>
+</section>
+
+<section class="settable" id="table">
+  <header class="head"><p class="eyebrow">Pre-order</p><h2>Set your own table</h2></header>
+  <div class="set-grid">
+    <div class="board"><div class="round-table" id="myTable"><p id="emptyHint">Tap + to place a dish</p></div></div>
+    <div class="picker">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <ul class="dlist" id="dlist"></ul>
+      <aside class="ticket"><h3>Your table</h3><ul id="tLines"></ul><div class="total"><span>Total</span><strong id="tTotal">₹0</strong></div><button class="btn btn-r wide" id="orderBtn">Order with my booking</button></aside>
+    </div>
+  </div>
+</section>
+
+<section class="kitchen" id="kitchen">
+  <div class="k-hero">
+    <div class="media" id="kMedia" data-scene="fire"></div>
+    <div class="k-text"><p class="eyebrow">The kitchen</p><h2>Clean flavours, fierce fire, honest ingredients</h2><a class="btn btn-y" href="#menu">See the menu</a></div>
+  </div>
+  <div class="combos" id="combos"></div>
+</section>
+
+<section class="dining" id="dining">
+  <header class="head"><p class="eyebrow">Look around</p><h2>Dining at The Wok</h2></header>
+  <div class="strips" id="strips"></div>
+</section>
+
+<section class="reel" id="cocktails">
+  <div class="reel-pin" id="reelPin">
+    <div class="track" id="track">
+      <div class="reel-title"><p class="eyebrow">The cocktail bar</p><h2><span class="typed"><span id="typed">Wildly</span><b></b></span><span>Delicious.</span></h2><p>Eight pours made for the sea breeze. Keep scrolling →</p></div>
+    </div>
+    <svg class="ribbon" id="ribbon" aria-hidden="true"><path id="rBack"/><path id="rPath" fill="none"/><text><textPath id="rText" href="#rPath"></textPath></text></svg>
+    <div class="progress"><span id="rNum">01 / 08</span><i><b id="rBar"></b></i></div>
+  </div>
+</section>
+
+<section class="offers" id="offers" aria-label="Offers">
+  <div class="promo" id="promo"><div class="slides" id="slides"></div>
+    <div class="promo-nav"><button class="round" id="oPrev" aria-label="Previous offer">←</button><div id="dots"></div><button class="round" id="oNext" aria-label="Next offer">→</button></div>
+  </div>
+</section>
+
+<section class="menubook" id="menu">
+  <div class="book-pin" id="bookPin">
+    <header class="head"><p class="eyebrow">The Menu</p><h2>Open the book</h2></header>
+    <div class="book-area"><div class="book" id="book"></div></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="firesteam" id="fire">
+  <div class="marquee" aria-hidden="true"><div>Fire &amp; Steam · Wok Hei · Dim Sum · Fire &amp; Steam · Wok Hei · Dim Sum · </div></div>
+  <div class="wipe" id="wipe">
+    <div class="media" id="steamMedia" data-scene="steam"></div>
+    <div class="media top" id="fireMedia" data-scene="fire"></div>
+    <div class="lab l"><b>02 Fire</b>wok hei at 400°</div><div class="lab r"><b>03 Steam</b>bamboo, slow &amp; soft</div>
+    <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Wipe between fire and steam" aria-valuemin="0" aria-valuemax="100"><span>⟷</span></div>
+  </div>
+  <div class="fs-actions"><a class="btn btn-y" href="#book">Book a reservation</a><button class="seatcard" data-seats><i></i><span><b>Pick your seat in 3D</b>See the four zones</span></button></div>
+</section>
+
+<section class="nights" id="nights">
+  <header class="head"><p class="eyebrow">At the bar this week</p><h2>Every night has a mood.</h2></header>
+  <div class="marq" id="marq"><div class="marq-track" id="nTrack"></div></div>
+</section>
+
+<section class="booking" id="book">
+  <form class="bcard" id="bform" novalidate>
+    <div class="bphoto"><div id="bPhoto"></div><h2>Book a table.</h2>
+      <div class="live"><p>Your reservation</p><dl><dt>Date</dt><dd id="lDate">–</dd><dt>Time</dt><dd id="lTime">–</dd><dt>Guests</dt><dd id="lGuests">2</dd><dt>Seat</dt><dd id="lSeat">–</dd></dl><em id="stamp">Requested</em></div>
+    </div>
+    <div class="bfields">
+      <p class="preorder" id="preorder" hidden></p>
+      <fieldset><legend>Date</legend><div class="scroller" id="dates"></div></fieldset>
+      <fieldset><legend>Time</legend><div class="scroller" id="times"></div></fieldset>
+      <fieldset><legend>Seat</legend><div class="zones" id="zones"></div></fieldset>
+      <div class="inputs">
+        <div class="stepper"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><output id="guests">2</output><button type="button" id="gPlus" aria-label="More guests">+</button></div>
+        <input id="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input id="phone" placeholder="Phone number" type="tel" inputmode="tel" autocomplete="tel" aria-label="Phone number">
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <div class="brow"><button class="btn btn-r" type="submit">Request my table</button><button class="btn btn-o" type="button" data-seats>Book in 3D view</button></div>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer><b>The Wok</b><span id="foot"></span></footer>
+<div class="ticker" aria-hidden="true"><div id="tickText"></div></div>
+
+<div class="modal" id="seats" hidden role="dialog" aria-modal="true" aria-label="Pick your seat">
+  <div class="m-box"><button class="round close" id="sClose" aria-label="Close">✕</button><h3>Pick your seat</h3><div class="floorwrap"><div class="floor" id="floor"></div></div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sections.js"></script>
+</body>
+</html>
